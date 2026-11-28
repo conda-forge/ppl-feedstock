@@ -1,4 +1,4 @@
-{% set version = "1.2" %}
+{% set version = "2.0" %}
 {% set name = "ppl" %}
 
 package:
@@ -7,13 +7,13 @@ package:
 
 source:
   url: https://support.bugseng.com/ppl/download/ftp/releases/{{ version }}/ppl-{{ version }}.tar.gz
-  sha256: 6bc36dd4a87abc429d8f9c00c53e334e5041a9b0857cfc00dbad6ef14294aac8
+  sha256: 8f0927626e614abd7c5095fdb4a84b35af0f1c6399436cf250c0ac66ec2af00a
   patches:
     - cling.patch
     - binary-prefix.diff
 
 build:
-  number: 1007
+  number: 0
   skip: true  # [win]
   run_exports:
     # pin exact version of ppl, there has not been a release in many years so
