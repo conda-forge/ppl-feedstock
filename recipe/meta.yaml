@@ -8,9 +8,6 @@ package:
 source:
   url: https://support.bugseng.com/ppl/download/ftp/releases/{{ version }}/ppl-{{ version }}.tar.gz
   sha256: 8f0927626e614abd7c5095fdb4a84b35af0f1c6399436cf250c0ac66ec2af00a
-  patches:
-    - cling.patch
-    - binary-prefix.diff
 
 build:
   number: 0
@@ -48,7 +45,7 @@ test:
 
 about:
   home: https://bugseng.com/ppl
-  license: GPL-3.0-or-later
+  license: AGPL-3.0-only
   license_file: {{ SRC_DIR }}/COPYING
   summary: |
     The Parma Polyhedra Library (PPL) provides numerical abstractions
