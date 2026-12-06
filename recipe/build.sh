@@ -3,7 +3,6 @@
 cp $BUILD_PREFIX/share/gnuconfig/config.* .
 
 export CXXFLAGS="$CXXFLAGS -Wno-double-promotion -Wno-deprecated-dynamic-exception-spec -Wno-reserved-id-macro"
-export CXXFLAGS="$CXXFLAGS -std=c++14"
 
 if [[ "$CI" == "drone" ]]; then
   export CPU_COUNT=16
@@ -18,9 +17,6 @@ chmod +x configure
             --disable-fpmath \
             --disable-static \
             --enable-interfaces=c,c++
-
-sed -i.bak "s@$PREFIX/lib@\${exec_prefix}/lib@g" src/ppl-config.cc
-sed -i.bak "s@$PREFIX/include@\${exec_prefix}/include@g" src/ppl-config.cc
 
 make -j${CPU_COUNT}
 # Following timeouts on CI
